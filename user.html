@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Dashboard | Event Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, User</h2>
+
+    <div class="menu">
+      <button onclick="showSection('cart')">Cart</button>
+      <button onclick="showSection('orders')">Order Status</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+
+    <div id="cart" class="section" style="display:none;">
+      <h3>Cart</h3>
+      <p>Payment gateway simulation</p>
+      <button>Pay Now</button>
+    </div>
+
+    <div id="orders" class="section" style="display:none;">
+      <h3>Order Status</h3>
+      <p>All your past orders will be listed here.</p>
+    </div>
+  </div>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll(".section").forEach(s => s.style.display = "none");
+      document.getElementById(id).style.display = "block";
+    }
+
+    function logout() {
+      fetch("php/logout.php").then(() => window.location.href = "login.html");
+    }
+  </script>
+</body>
+</html>

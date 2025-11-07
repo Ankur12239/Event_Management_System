@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login | Event Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <select id="role">
+      <option value="admin">Admin</option>
+      <option value="vendor">Vendor</option>
+      <option value="user">User</option>
+    </select>
+
+    <button onclick="loginUser()">Login</button>
+  </div>
+
+  <script>
+    function loginUser() {
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+      let role = document.getElementById("role").value;
+
+      let xhr = new XMLHttpRequest();
+      xhr.open("POST", "php/login.php", true);
+      xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+
+      xhr.onload = function() {
+        if (this.responseText.includes("admin")) {
+          alert("Welcome Admin!");
+          window.location.href = "admin.html";
+        } else if (this.responseText.includes("vendor")) {
+          alert("Welcome Vendor!");
+          window.location.href = "vendor.html";
+        } else if (this.responseText.includes("user")) {
+          alert("Welcome User!");
+          window.location.href = "user.html";
+        } else {
+          alert("Invalid login credentials!");
+        }
+      }
+
+      xhr.send("email=" + email + "&password=" + password);
+    }
+  </script>
+</body>
+</html>

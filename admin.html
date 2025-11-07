@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard | Event Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome, Admin</h2>
+    <p>Maintenance Menu (Admin Access Only)</p>
+
+    <div class="menu">
+      <button onclick="showSection('membership')">Add / Update Membership</button>
+      <button onclick="showSection('users')">Users Management</button>
+      <button onclick="showSection('vendors')">Vendors Management</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+
+    <div id="membership" class="section" style="display:none;">
+      <h3>Add / Update Membership</h3>
+      <form id="membershipForm">
+        <input type="text" placeholder="User ID" id="userId" required>
+        <select id="plan">
+          <option value="6 months">6 Months</option>
+          <option value="1 year">1 Year</option>
+          <option value="2 years">2 Years</option>
+        </select>
+        <button type="submit">Add Membership</button>
+      </form>
+    </div>
+
+    <div id="users" class="section" style="display:none;">
+      <h3>All Users (dummy view)</h3>
+      <p>Here you can manage all users.</p>
+    </div>
+
+    <div id="vendors" class="section" style="display:none;">
+      <h3>All Vendors (dummy view)</h3>
+      <p>Here you can manage vendor accounts.</p>
+    </div>
+  </div>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll(".section").forEach(s => s.style.display = "none");
+      document.getElementById(id).style.display = "block";
+    }
+
+    function logout() {
+      fetch("php/logout.php").then(() => window.location.href = "login.html");
+    }
+  </script>
+</body>
+</html>

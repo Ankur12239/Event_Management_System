@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vendor Dashboard | Event Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Welcome Vendor</h2>
+
+    <div class="menu">
+      <button onclick="showSection('add')">Add New Item</button>
+      <button onclick="showSection('view')">Your Items</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+
+    <!-- ADD NEW ITEM -->
+    <div id="add" class="section" style="display:none;">
+      <h3>Add New Item</h3>
+      <form id="addItemForm" onsubmit="return addItem();">
+        <input type="hidden" id="vendorId" value="1"> <!-- manually set or from session -->
+        <input type="text" id="pname" placeholder="Product Name" required>
+        <input type="number" id="pprice" placeholder="Price (₹)" required>
+        <button type="submit">Add Item</button>
+      </form>
+    </div>
+
+    <!-- VIEW ITEMS -->
+    <div id="view" class="section" style="display:none;">
+      <h3>Your Items</h3>
+      <table border="1" width="100%">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price (₹)</th>
+          </tr>
+        </thead>
+        <tbody id="itemTable"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll(".section").forEach(s => s.style.display = "none");
+      document.getElementById(id).style.display = "block";
+      if (id === "view") fetchItems();
+    }
+
+    function addItem() {
+      let name = document.getElementById("pname").value.trim();
+      let price = document.getElementById("pprice").value.trim();
+      let vendorId = document.getElementById("vendorId").value;
+
+      if (!name || !price) {
+        alert("Please fill all fields!");
+        return false;
+      }
+
+      let xhr = new XMLHttpRequest();
+      xhr.open("POST", "php/add_item.php", true);
+      xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+
+      xhr.onload = function() {
+        if (this.responseText.includes("success")) {
+          alert("Item added successfully!");
+          document.getElementById("addItemForm").reset();
+        } else {
+          alert("Error adding item.");
+          console.log(this.responseText);
+        }
+      };
+
+      xhr.send("vendor_id=" + vendorId + "&name=" + name + "&price=" + price);
+      return false;
+    }
+
+    function fetchItems() {
+      let vendorId = document.getElementById("vendorId").value;
+      let xhr = new XMLHttpRequest();
+      xhr.open("GET", "php/fetch_items.php?vendor_id=" + vendorId, true);
+
+      xhr.onload = function() {
+        let items = JSON.parse(this.responseText);
+        let output = "";
+        items.forEach(i => {
+          output += `<tr><td>${i.id}</td><td>${i.name}</td><td>${i.price}</td></tr>`;
+        });
+        document.getElementById("itemTable").innerHTML = output;
+      };
+
+      xhr.send();
+    }
+
+    function logout() {
+      fetch("php/logout.php").then(() => window.location.href = "login.html");
+    }
+  </script>
+</body>
+</html>
